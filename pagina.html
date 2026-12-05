@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheaton Logística – Relatório de Exportação</title>
+<meta name="theme-color" content="#003f80">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--azul:#003f80;--borda:#d5dbe3}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;background:#f3f5f8;color:#18212d}
+header{background:var(--azul);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}header img{width:64px;height:64px}header>div{flex:1;min-width:200px}#instalar{background:#fff;color:var(--azul);margin:0}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.85}
+main{max-width:1150px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 10px;color:var(--azul);font-size:17px}
+.botao,button.principal{display:inline-block;background:var(--azul);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;margin:0 8px 8px 0}
+.botao.sec,button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}
+.botao input{position:absolute;opacity:0;width:1px;height:1px}.botao:focus-within{outline:3px solid #7fb0ff}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:700;margin-bottom:8px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 14px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:3px}
+input:not([type]){width:100%;padding:8px;border:1px solid var(--borda);border-radius:6px;font:inherit}
+.campo small{display:block;font-size:11px;color:#667;margin-top:2px;overflow-wrap:anywhere}
+.campo[data-st=auto] input{border-color:#3a9d5d;background:#f0faf3}
+.campo[data-st=padrao] input{border-color:#8aa4c8;background:#f2f6fc}
+.campo[data-st=vazio] input{border-color:#e0a800;background:#fffaeb}
+.campo[data-st=alerta] input{border-color:#c62828;background:#fdeeee}.campo[data-st=alerta] small{color:#c62828}
+.opcoes{font-size:11px}.opcoes button{margin:3px 4px 0 0;font:inherit;padding:2px 7px;border:1px solid var(--borda);border-radius:10px;background:#fff;cursor:pointer}
+.rolagem{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{font-size:12px;text-align:left;padding:4px}td{padding:2px}td:nth-child(2){width:24%}
+#fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+figure{margin:0;border:1px solid var(--borda);border-radius:8px;padding:6px;text-align:center}figure img{width:100%;height:140px;object-fit:contain;background:#eef1f5}
+figcaption{font-size:12px;margin:3px 0}figure button{margin:0 2px;cursor:pointer}
+#log{margin:8px 0 0;padding-left:18px;font-size:12px}#log .ok{color:#256b3d}#log .nao{color:#c62828}#log .vazio,#log .foto{color:#667}
+</style>
+</head>
+<body>
+<header><img src="__ICONE__" alt="Wheaton Logística"><div><h1>Relatório de Exportação – Informe de Contenedor</h1><p>Escolha a pasta, confira os dados, adicione as fotos e gere o relatório. Tudo é processado no seu computador.</p></div><button type="button" class="botao" id="instalar" hidden>⬇️ Instalar aplicativo</button></header>
+<main>
+<section>
+<h2>1. Pasta com as informações</h2>
+<label class="botao">📁 Escolher pasta<input type="file" id="pasta" webkitdirectory multiple></label>
+<label class="botao sec">Escolher arquivos avulsos<input type="file" id="arquivos" multiple></label>
+<p id="status">Formatos lidos: XML de NF-e, PDF com texto, Excel (.xlsx), Word (.docx), LibreOffice (.odt .ods .odp), PowerPoint (.pptx), TXT e CSV.</p>
+<details id="detalhes" hidden><summary>Arquivos lidos</summary><ul id="log"></ul></details>
+</section>
+<section>
+<h2>2. Conferir os dados</h2>
+<p>Verde = encontrado nos arquivos · Azul = padrão (confira) · Amarelo = preencher · Vermelho = atenção</p>
+<div id="campos"></div>
+<fieldset><legend>Notas fiscais e itens (6 linhas por página)</legend>
+<div class="rolagem"><table id="itens"></table></div>
+<button type="button" class="botao sec" id="addItem">+ Adicionar linha</button>
+</fieldset>
+</section>
+<section>
+<h2>3. Fotos (escolha manual)</h2>
+<label class="botao">🖼️ Adicionar fotos<input type="file" id="inFotos" accept="image/jpeg,image/png,image/webp" multiple></label>
+<p id="statusFotos"></p>
+<p><label style="font-weight:400"><input type="checkbox" id="ampliar" checked> Ampliar as fotos quando a última página tiver só 1 ou 2</label></p>
+<div id="fotos"></div>
+</section>
+<section>
+<h2>4. Gerar o relatório</h2>
+<button type="button" class="principal" id="gPdf">📄 Salvar em PDF</button>
+<button type="button" class="principal sec" id="gPptx">Gerar PowerPoint (.pptx)</button>
+<button type="button" class="principal sec" id="gOdp">Gerar LibreOffice (.odp)</button>
+<button type="button" class="principal sec" id="limpar">Novo relatório</button>
+<p id="statusGerar"></p>
+</section>
+</main>
+<!--SCRIPTS-->
+</body>
+</html>
