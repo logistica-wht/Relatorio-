@@ -48,6 +48,8 @@ Para gerar no seu computador (com Node.js instalado): `npm install` e `npm run d
 3. **Adicionar fotos**.
 4. **Salvar em PDF** (ou PowerPoint / LibreOffice).
 
+DANFE em PDF com várias notas: cada nota é lida separadamente (Factura Fiscal, Quantidade, Número, Peso Bruto, Valor total da nota, Código do produto e Quant.). O que a nota não tiver fica em branco.
+
 PDF escaneado ou foto de documento não é lido. Modelos opcionais de preenchimento estão em `modelos-de-dados/` (o nome do arquivo deve começar com `dados`).
 
 ## Estrutura
