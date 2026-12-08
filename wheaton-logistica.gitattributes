@@ -1,8 +1,0 @@
-* text=auto
-*.js text eol=lf
-*.html text eol=lf
-*.png binary
-*.ico binary
-*.odp binary
-*.pptx binary
-*.xlsx binary
