@@ -1,8 +1,0 @@
-node_modules/
-dist/
-__pycache__/
-# nunca enviar documentos reais de embarque
-*.pdf
-embarques/
-Check_List*
-danfe*
