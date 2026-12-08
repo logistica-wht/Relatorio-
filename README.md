@@ -28,7 +28,9 @@ No plano gratuito do GitHub, o Pages exige repositório **público**. O site pub
 | iPhone/iPad (Safari) | Abra o endereço > **Compartilhar** > **Adicionar à Tela de Início** |
 
 Depois da primeira abertura completa, funciona sem internet.
-No celular, se **Escolher pasta** não funcionar, use **Escolher arquivos avulsos** e marque todos os documentos.
+**Se não instalar:** abra o painel **"📲 Instalar como aplicativo / diagnóstico"** no topo da página. Ele mostra, com ✔ e ✘, o que está impedindo (arquivo aberto sem endereço https, navegador dentro do WhatsApp, ícone faltando, etc.).
+No Android use o **Google Chrome**, aberto diretamente pelo endereço do site.
+No celular o navegador não permite escolher uma pasta inteira: o botão vira **Escolher arquivos do embarque**; marque todos os documentos.
 
 ## 3. Gerar o instalador `.exe` para Windows (opcional)
 1. Aba **Actions** > **Gerar instalador Windows** > **Run workflow**.

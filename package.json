@@ -1,0 +1,33 @@
+{
+  "name": "wheaton-logistica-relatorio",
+  "productName": "Wheaton Logistica",
+  "version": "1.0.0",
+  "description": "Preenchimento automatico do Relatorio de Exportacao",
+  "author": "Wheaton Logistica",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "br.com.wheaton.logistica.relatorio",
+    "productName": "Wheaton Logistica",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["electron/**", "index.html", "manifest.webmanifest", "icons/**", "package.json"],
+    "win": { "target": ["nsis", "portable"], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Wheaton Logistica",
+      "artifactName": "Instalador-Wheaton-Logistica-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Wheaton-Logistica-Portatil-${version}.${ext}" }
+  }
+}
